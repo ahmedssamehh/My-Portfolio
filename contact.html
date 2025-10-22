@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | Samooha's Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Contact form with HTML5 validation.">
+</head>
+
+<body>
+    <!-- Dark Mode Toggle (CSS Only) -->
+    <div class="dark-mode-toggle">
+        <input type="checkbox" id="darkModeToggle">
+        <label for="darkModeToggle" aria-label="Toggle dark mode"></label>
+    </div>
+
+    <header>
+        <nav class="nav">
+            <a class="logo" href="index.html">Samooha's Portfolio</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+            <label for="nav-toggle" class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html" data-tooltip="Home Page">Home</a></li>
+                <li><a href="profile.html" data-tooltip="View Profile">Profile</a></li>
+                <li><a href="about.html" data-tooltip="About Me">About</a></li>
+                <li><a href="projects.html" data-tooltip="My Work">Projects</a></li>
+                <li><a href="contact.html" aria-current="page" data-tooltip="Get in Touch">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <h1>Contact</h1>
+            <p class="lead">Have a question or want to work together? Send a message.</p>
+            <form action="#" method="post" novalidate onsubmit="return validateForm(this)">
+                <div>
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your full name" required minlength="2" maxlength="60" pattern="^[A-Za-z][A-Za-z\s'.-]{1,59}$" aria-describedby="nameHelp">
+                    <small id="nameHelp" class="help">Letters, spaces, and . ' - only</small>
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required aria-describedby="emailHelp">
+                    <small id="emailHelp" class="help">We'll never share your email.</small>
+                </div>
+                <div>
+                    <label for="subject">Subject</label>
+                    <input id="subject" name="subject" type="text" placeholder="How can I help?" required minlength="3" maxlength="100">
+                </div>
+                <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Your message" required minlength="10" maxlength="1000"></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Ahmed Sameh Ezzat</p>
+            <ul class="social">
+                <li><a href="https://github.com/ahmedssamehh" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/ahmed-sameh-06111a260" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const darkToggle = document.getElementById('darkModeToggle');
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkToggle.checked = true;
+        }
+
+        darkToggle.addEventListener('change', () => {
+            if (darkToggle.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        function validateForm(form) {
+            if (!form.checkValidity()) {
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) firstInvalid.focus();
+                return false;
+            }
+            alert('Form is valid! (No backend attached)');
+            return false;
+        }
+    </script>
+</body>
+
+</html>

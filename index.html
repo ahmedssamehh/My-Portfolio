@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | Samooha's Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Personal portfolio website home page.">
+</head>
+
+<body>
+    <!-- Dark Mode Toggle (CSS Only) -->
+    <div class="dark-mode-toggle">
+        <input type="checkbox" id="darkModeToggle">
+        <label for="darkModeToggle" aria-label="Toggle dark mode"></label>
+
+    </div>
+
+    <header>
+        <nav class="nav">
+            <a class="logo" href="index.html">Samooha's Portfolio </a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+            <label for="nav-toggle" class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html" aria-current="page" data-tooltip="Home Page">Home</a></li>
+                <li><a href="profile.html" data-tooltip="View Profile">Profile</a></li>
+                <li><a href="about.html" data-tooltip="About Me">About</a></li>
+                <li><a href="projects.html" data-tooltip="My Work">Projects</a></li>
+                <li><a href="contact.html" data-tooltip="Get in Touch">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-photo">
+                    <img src="111.jpeg" alt="Ahmed Sameh Ezzat">
+                </div>
+                <div class="hero-text">
+                    <h1>Hello, I'm Ahmed Sameh Ezzat</h1>
+                    <p class="lead">Computer Science student with expertise in full-stack development, distributed systems, and scalable applications.</p>
+                    <div class="cta">
+                        <a class="btn" href="projects.html">View Projects</a>
+                        <a class="btn btn-secondary" href="contact.html">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="highlights">
+            <div class="container grid">
+                <article class="card">
+                    <h2>Profile</h2>
+                    <p>Learn more about me, my background, and what I enjoy.</p>
+                    <a class="link" href="profile.html">Go to Profile →</a>
+                </article>
+                <article class="card">
+                    <h2>About</h2>
+                    <p>A quick overview of my journey and interests in tech.</p>
+                    <a class="link" href="about.html">Read About →</a>
+                </article>
+                <article class="card">
+                    <h2>Projects</h2>
+                    <p>Explore a selection of projects with brief descriptions.</p>
+                    <a class="link" href="projects.html">See Projects →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Ahmed Sameh Ezzat</p>
+            <ul class="social">
+                <li><a href="https://github.com/ahmedssamehh" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/ahmed-sameh-06111a260" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle (only JS needed for persistence)
+        const darkToggle = document.getElementById('darkModeToggle');
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkToggle.checked = true;
+        }
+
+        darkToggle.addEventListener('change', () => {
+            if (darkToggle.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

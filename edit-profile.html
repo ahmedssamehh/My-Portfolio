@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Profile | Samooha's Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Edit your profile information.">
+</head>
+
+<body>
+    <!-- Dark Mode Toggle CSSS -->
+    <div class="dark-mode-toggle">
+        <input type="checkbox" id="darkModeToggle">
+        <label for="darkModeToggle" aria-label="Toggle dark mode"></label>
+    </div>
+
+    <header>
+        <nav class="nav">
+            <a class="logo" href="index.html">Samooha's Portfolio</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+            <label for="nav-toggle" class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html" data-tooltip="Home Page">Home</a></li>
+                <li><a href="profile.html" data-tooltip="View Profile">Profile</a></li>
+                <li><a href="about.html" data-tooltip="About Me">About</a></li>
+                <li><a href="projects.html" data-tooltip="My Work">Projects</a></li>
+                <li><a href="contact.html" data-tooltip="Get in Touch">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <h1>Edit Profile Page</h1>
+            <p><a href="profile.html" class="link">← Back to Profile</a></p>
+
+            <!-- Edit Profile Card matching wireframe -->
+            <div class="profile-card-simple">
+                <h2>Edit Profile</h2>
+
+                <form class="edit-form-simple" onsubmit="return handleProfileUpdate(this)">
+
+                    <div class="form-row">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" placeholder="Your full name" value="Ahmed Sameh Ezzat" required minlength="2" maxlength="100">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="your.email@example.com" value="s-ahmed.ezzat@zewailcity.edu.eg" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself..." required minlength="10" maxlength="500">Computer science student with a strong foundation in software development, distributed systems, and full-stack technologies. Demonstrated expertise in building scalable applications using modern programming languages and frameworks.</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="birthdate">Date of Birth</label>
+                        <input id="birthdate" name="birthdate" type="date" value="2004-10-02">
+                    </div>
+
+                    <div class="form-row color-row">
+                        <label for="favoriteColor">Favorite Color</label>
+                        <div class="color-input-group">
+                            <input id="favoriteColor" name="favoriteColor" type="color" value="#4a90e2">
+                            <span class="color-label">Color Picker</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="profilePicture">Profile Picture</label>
+                        <input id="profilePicture" name="profilePicture" type="file" accept="image/png, image/jpeg, image/jpg" onchange="previewImage(this, 'imagePreview')">
+                        <div id="imagePreview" class="file-preview"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="audio">Audio</label>
+                        <input id="audio" name="audio" type="file" accept="audio/*">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="video">Video</label>
+                        <input id="video" name="video" type="file" accept="video/*">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="file">File</label>
+                        <select id="file" name="file">
+                            <option value="">Select file type...</option>
+                            <option value="resume">Resume/CV</option>
+                            <option value="portfolio">Portfolio Document</option>
+                            <option value="certificate">Certificate</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Additional fields for comprehensive profile -->
+                    <div class="form-row">
+                        <label for="phone">Phone Number</label>
+                        <input id="phone" name="phone" type="tel" placeholder="+20 123 456 7890" value="+20 1091312453" pattern="[\+]?[0-9\s\(\)\-]{10,20}">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="website">Website</label>
+                        <input id="website" name="website" type="url" placeholder="https://yourwebsite.com" value="https://github.com/ahmedssamehh">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="location">Location</label>
+                        <input id="location" name="location" type="text" placeholder="City, Country" value="ELMADINA ELMONAWARA ST. QALYUF, Egypt">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="github">GitHub Username</label>
+                        <input id="github" name="github" type="text" placeholder="yourusername" value="ahmedssamehh">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="linkedin">LinkedIn URL</label>
+                        <input id="linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/yourprofile" value="https://www.linkedin.com/in/ahmed-sameh-06111a260">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="skills">Skills (comma separated)</label>
+                        <input id="skills" name="skills" type="text" placeholder="HTML, CSS, JavaScript..." value="Go, Java, Python, C++, C#, JavaScript, SQL, .NET Core, Flask, React.js, Spring Boot, Node.js">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="submit-btn-simple">Save Changes</button>
+                        <button type="reset" class="reset-btn-simple">Reset</button>
+                        <a href="profile.html" class="cancel-btn-simple">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Ahmed Sameh Ezzat</p>
+            <ul class="social">
+                <li><a href="https://github.com/ahmedssamehh" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/ahmed-sameh-06111a260" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const darkToggle = document.getElementById('darkModeToggle');
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkToggle.checked = true;
+        }
+
+        darkToggle.addEventListener('change', () => {
+            if (darkToggle.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // Image preview
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                const fileName = input.files[0].name;
+
+                reader.onload = function(e) {
+                    preview.innerHTML = `
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
+                        Selected: ${fileName}
+                    </p>
+                    <img src="${e.target.result}" alt="Preview" style="max-width: 200px; margin-top: 10px; border-radius: 10px; border: 2px solid var(--border-color);">
+                `;
+                };
+
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.innerHTML = '';
+            }
+        }
+
+        // Handle form submission
+        function handleProfileUpdate(form) {
+            if (!form.checkValidity()) {
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+                return false;
+            }
+
+            alert('Profile updated successfully!');
+            window.location.href = 'profile.html';
+            return false;
+        }
+    </script>
+</body>
+
+</html>

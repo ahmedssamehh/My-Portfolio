@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | Samooha's Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Profile page with personal information and skills.">
+</head>
+
+<body>
+    <!-- Dark Mode Toggle (CSS Only) -->
+    <div class="dark-mode-toggle">
+        <input type="checkbox" id="darkModeToggle">
+        <label for="darkModeToggle" aria-label="Toggle dark mode"></label>
+    </div>
+
+    <header>
+        <nav class="nav">
+            <a class="logo" href="index.html">Samooha's Portfolio</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+            <label for="nav-toggle" class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html" data-tooltip="Home Page">Home</a></li>
+                <li><a href="profile.html" aria-current="page" data-tooltip="View Profile">Profile</a></li>
+                <li><a href="about.html" data-tooltip="About Me">About</a></li>
+                <li><a href="projects.html" data-tooltip="My Work">Projects</a></li>
+                <li><a href="contact.html" data-tooltip="Get in Touch">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <h1>My Profile</h1>
+            <p class="lead">Computer Science student passionate about full-stack development and building scalable applications.</p>
+
+            <!-- Profile Section -->
+            <div class="profile-display">
+                <div class="profile-photo-section">
+                    <img src="111.jpeg" alt="Ahmed Sameh Ezzat Profile Photo" class="profile-image-large">
+                    <div class="social-links-profile">
+                        <h3>Connect With Me</h3>
+                        <a href="https://github.com/ahmedssamehh" target="_blank" rel="noopener" class="social-btn github-btn">
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ahmed-sameh-06111a260" target="_blank" rel="noopener" class="social-btn linkedin-btn">
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="info-section">
+                        <h2>Personal Information</h2>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Name:</strong>
+                                <span>Ahmed Sameh Ezzat</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong>
+                                <span>s-ahmed.ezzat@zewailcity.edu.eg</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Phone:</strong>
+                                <span>+20 1091312453</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Date of Birth:</strong>
+                                <span>October 2, 2004</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Location:</strong>
+                                <span>ELMADINA ELMONAWARA ST. QALYUB, Egypt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Education</h2>
+                        <div class="education-item">
+                            <h3>B.S. in Computer Science</h3>
+                            <p><strong>Zewail City of Science and Technology</strong></p>
+                            <p class="date-range">October 2022 - Present | Expected Graduation: 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Bio</h2>
+                        <p>Computer science student with a strong foundation in software development, distributed systems, and full-stack technologies. Demonstrated expertise in building scalable applications using modern programming languages and frameworks.
+                            Currently working as a Coding Instructor while pursuing B.S. in Computer Science at Zewail City of Science and Technology.</p>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Technical Skills</h2>
+                        <div class="skills-display">
+                            <span class="skill-badge">Go</span>
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">C++</span>
+                            <span class="skill-badge">C#</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">SQL</span>
+                            <span class="skill-badge">HTML & CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Frameworks & Tools</h2>
+                        <div class="skills-display">
+                            <span class="skill-badge">.NET Core</span>
+                            <span class="skill-badge">Flask</span>
+                            <span class="skill-badge">React.js</span>
+                            <span class="skill-badge">Spring Boot</span>
+                            <span class="skill-badge">Node.js</span>
+                            <span class="skill-badge">Git/GitHub</span>
+                            <span class="skill-badge">MongoDB</span>
+                            <span class="skill-badge">SQL Server</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <a href="edit-profile.html" class="btn">Edit Profile</a>
+                        <a href="projects.html" class="btn btn-secondary">View Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Ahmed Sameh Ezzat</p>
+            <ul class="social">
+                <li><a href="https://github.com/ahmedssamehh" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/ahmed-sameh-06111a260" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const darkToggle = document.getElementById('darkModeToggle');
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkToggle.checked = true;
+        }
+
+        darkToggle.addEventListener('change', () => {
+            if (darkToggle.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+    </script>
+</body>
+
+</html>
