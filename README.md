@@ -237,5 +237,5 @@ MIT License - feel free to use this project for learning and personal use.
 
 ⭐ **Star this repo** if you found it helpful!
 
-Made with ❤️ by Ahmed Sameh Ezzat
+Made by Ahmed Sameh Ezzat
 
