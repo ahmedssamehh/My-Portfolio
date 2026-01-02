@@ -179,8 +179,6 @@ This portfolio was created as an assignment for **UI/UX Design Course** at Zewai
 
 **Objective**: Build a fully responsive personal portfolio website using only HTML and CSS (no frameworks).
 
-**Grade Expectation**: 100% ✅
-
 ## 📝 Assignment Requirements
 
 ### Core Requirements
